@@ -1,0 +1,36 @@
+# Сборка
+build/
+build-*/
+cmake-build-*/
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.pdb
+*.ilk
+compile_commands.json
+
+# IDE
+.vscode/
+.idea/
+*.user
+*.sln
+*.vcxproj
+*.vcxproj.filters
+
+# Временные файлы
+.edge-profile/
+*.tmp
+*.bak
+
+# Результаты запусков и сгенерированная документация
+logs/*.log
+reports/*
+!logs/.gitkeep
+!reports/.gitkeep
+docs/doxygen/
+
+# Тестовые артефакты
+*.log
+!docs/examples/*.log

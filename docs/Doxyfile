@@ -1,0 +1,47 @@
+# Конфигурация Doxygen для проекта GRP Monitor.
+# Запуск из корня репозитория:
+#   doxygen docs/Doxyfile
+# HTML-результат: docs/doxygen/html/index.html
+
+PROJECT_NAME           = "GRP Monitor"
+PROJECT_NUMBER         = "1.0.0"
+PROJECT_BRIEF          = "Система регистрации и мониторинга параметров газорегуляторного пункта (вариант 08)"
+OUTPUT_DIRECTORY       = docs/doxygen
+INPUT                  = README.md docs/REPORT.md docs/GIT_WORKFLOW.md include src
+FILE_PATTERNS          = *.h *.c *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */third_party/* */build/* */build-*/*
+USE_MDFILE_AS_MAINPAGE = README.md
+IMAGE_PATH             = docs docs/uml docs/screenshots
+EXAMPLE_PATH           = docs
+INPUT_ENCODING         = UTF-8
+OUTPUT_LANGUAGE        = Russian
+QUIET                  = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = NO
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = NO
+WARN_AS_ERROR          = NO
+JAVADOC_AUTOBRIEF      = YES
+OPTIMIZE_OUTPUT_FOR_C  = YES
+MARKDOWN_SUPPORT       = YES
+TYPEDEF_HIDES_STRUCT   = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = NO
+REFERENCES_RELATION    = NO
+ALPHABETICAL_INDEX     = YES
+GENERATE_TREEVIEW      = YES
+FULL_SIDEBAR           = NO
+DISABLE_INDEX          = NO
+SEARCHENGINE           = YES
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+HTML_COLORSTYLE        = LIGHT
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+CALL_GRAPH             = NO
+CALLER_GRAPH           = NO

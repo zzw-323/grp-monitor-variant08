@@ -21,6 +21,8 @@ compile_commands.json
 
 # Временные файлы
 .edge-profile/
+__pycache__/
+*.pyc
 *.tmp
 *.bak
 

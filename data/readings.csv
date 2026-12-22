@@ -1,0 +1,14 @@
+# Пример журнала измерений ГРП для --source file.
+# Колонки: timestamp_s,pressure_in_mpa,pressure_out_mpa,flow_m3h,temperature_c,contamination_pct,filter_dp_kpa,regulator,safety_valve
+timestamp_s,pressure_in_mpa,pressure_out_mpa,flow_m3h,temperature_c,contamination_pct,filter_dp_kpa,regulator,safety_valve
+0,0.480,0.300,1200.0,18.0,3.0,2.2,working,0
+1,0.470,0.330,1250.0,18.2,4.0,2.5,working,0
+2,0.460,0.360,1300.0,18.5,3.2,2.6,working,0
+3,0.280,0.300,1280.0,18.1,2.8,2.4,working,0
+4,0.500,0.300,1300.0,17.9,12.5,2.4,reserve,0
+5,0.500,0.300,1300.0,17.8,22.5,2.4,reserve,0
+6,0.500,0.300,1300.0,17.7,3.0,7.5,working,0
+7,0.500,0.300,1300.0,17.6,3.0,2.5,working,1
+8,0.500,0.300,1200.0,17.5,3.0,2.5,working,1
+9,0.500,0.300,1400.0,17.4,3.0,2.5,failed,0
+10,0.500,0.300,1300.0,17.3,3.0,2.5,working,0

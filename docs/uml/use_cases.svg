@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1020" viewBox="0 0 1500 1020">
+<title>Диаграмма прецедентов</title>
+<defs>
+<marker id="arrow-filled" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+<marker id="arrow-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M1,0 L10,5 L1,10" fill="none" stroke="#1f2937" stroke-width="1.6"/></marker>
+<marker id="arrow-hollow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L10,5 L0,10 z" fill="#ffffff" stroke="#1f2937" stroke-width="1.4"/></marker>
+</defs>
+<rect width="1500" height="1020" fill="#ffffff"/>
+<text x="750.0" y="44.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Диаграмма прецедентов (вариант 08)</text>
+<text x="750.0" y="78.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="normal" font-style="normal" fill="#475569" opacity="1.0">Система регистрации и мониторинга параметров газорегуляторного пункта</text>
+<rect x="300" y="105" width="900" height="790" rx="12" fill="#f8fafc" fill-opacity="1.0" stroke="#64748b" stroke-width="1.8"/>
+<text x="750" y="136.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Система мониторинга ГРП</text>
+<polyline points="300.0,158.0 1200.0,158.0" fill="none" stroke="#cbd5e1" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<ellipse cx="150" cy="208" rx="18" ry="18" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.8"/>
+<polyline points="150.0,226.0 150.0,258.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="119.4,236.8 180.6,236.8" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="150.0,258.4 126.6,285.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="150.0,258.4 173.4,285.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<text x="150" y="294.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Настройщик</text>
+<ellipse cx="150" cy="638" rx="18" ry="18" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.8"/>
+<polyline points="150.0,656.0 150.0,688.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="119.4,666.8 180.6,666.8" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="150.0,688.4 126.6,715.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="150.0,688.4 173.4,715.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<text x="150" y="724.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Оператор</text>
+<ellipse cx="1350" cy="208" rx="18" ry="18" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.8"/>
+<polyline points="1350.0,226.0 1350.0,258.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1319.4,236.8 1380.6,236.8" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1350.0,258.4 1326.6,285.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1350.0,258.4 1373.4,285.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<text x="1350" y="284.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Источник</text>
+<text x="1350" y="304.2" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">измерений</text>
+<ellipse cx="1350" cy="518" rx="18" ry="18" fill="#ffffff" fill-opacity="1.0" stroke="#0f172a" stroke-width="1.8"/>
+<polyline points="1350.0,536.0 1350.0,568.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1319.4,546.8 1380.6,546.8" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1350.0,568.4 1326.6,595.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="1350.0,568.4 1373.4,595.4" fill="none" stroke="#0f172a" stroke-width="2.0" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<text x="1350" y="594.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">Подписчики</text>
+<text x="1350" y="614.2" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#0f172a" opacity="1.0">(журнал, консоль)</text>
+<ellipse cx="520" cy="222" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="520" y="209.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Настроить конфигурацию</text>
+<text x="520" y="230.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">(пороги, единицы)</text>
+<ellipse cx="900" cy="222" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="900" y="209.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Получить измерения</text>
+<text x="900" y="230.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">(PRNG / CSV)</text>
+<ellipse cx="520" cy="356" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="520" y="343.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Классифицировать</text>
+<text x="520" y="364.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">состояние</text>
+<ellipse cx="900" cy="356" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="900" y="343.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Оповестить</text>
+<text x="900" y="364.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">подписчиков</text>
+<ellipse cx="520" cy="490" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="520" y="477.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Рассчитать</text>
+<text x="520" y="498.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">показатели</text>
+<ellipse cx="900" cy="490" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="900" y="477.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Вести журнал</text>
+<text x="900" y="498.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">событий</text>
+<ellipse cx="520" cy="624" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="520" y="611.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Выполнить</text>
+<text x="520" y="632.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">команду</text>
+<ellipse cx="900" cy="624" rx="145" ry="45" fill="#eef6ff" fill-opacity="1.0" stroke="#2563eb" stroke-width="1.7"/>
+<text x="900" y="611.6" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">Сформировать</text>
+<text x="900" y="632.4" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="normal" font-style="normal" fill="#1e3a8a" opacity="1.0">отчёт</text>
+<polyline points="181.0,237.0 375.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arrow-filled-marker)"/>
+<polyline points="1319.0,237.0 1045.0,222.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arrow-filled-marker)"/>
+<polyline points="181.0,667.0 375.0,624.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arrow-filled-marker)"/>
+<polyline points="181.0,700.0 1120.0,700.0 1120.0,624.0 1045.0,624.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arrow-filled-marker)"/>
+<polyline points="1319.0,547.0 1120.0,547.0 1120.0,356.0 1045.0,356.0" fill="none" stroke="#334155" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" marker-end="url(#arrow-filled-marker)"/>
+<polyline points="900.0,267.0 900.0,283.0 520.0,283.0 520.0,311.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<rect x="674.0" y="260.4" width="62.0" height="23.2" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="705" y="272.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="italic" fill="#475569" opacity="1.0">«include»</text>
+<polyline points="665.0,356.0 755.0,356.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<rect x="679.0" y="326.4" width="62.0" height="23.2" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="710" y="338.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="italic" fill="#475569" opacity="1.0">«include»</text>
+<polyline points="520.0,401.0 520.0,445.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<rect x="543.0" y="410.4" width="62.0" height="23.2" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="574" y="422.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="italic" fill="#475569" opacity="1.0">«include»</text>
+<polyline points="900.0,401.0 900.0,445.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<rect x="923.0" y="410.4" width="62.0" height="23.2" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="954" y="422.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="italic" fill="#475569" opacity="1.0">«include»</text>
+<polyline points="665.0,490.0 718.0,490.0 718.0,624.0 755.0,624.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<rect x="743.0" y="540.4" width="62.0" height="23.2" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8"/>
+<text x="774" y="552.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="normal" font-style="italic" fill="#475569" opacity="1.0">«include»</text>
+<rect x="440" y="735" width="620" height="105" rx="8" fill="#fffbeb" fill-opacity="1.0" stroke="#d97706" stroke-width="1.4"/>
+<text x="750" y="762.0" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold" font-style="normal" fill="#92400e" opacity="1.0">Внешние события ГРП</text>
+<text x="750" y="781.5" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#78350f" opacity="1.0">переключение рабочей/резервной линии, отказ регулятора,</text>
+<text x="750" y="798.5" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#78350f" opacity="1.0">срабатывание предохранительного клапана, потеря и восстановление газа</text>
+<polyline points="450.0,932.0 530.0,932.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0"/>
+<polyline points="450.0,972.0 530.0,972.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="1.0" stroke-dasharray="7,5" marker-end="url(#arrow-open-marker)"/>
+<text x="545" y="932.0" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#475569" opacity="1.0">ассоциация актора с прецедентом</text>
+<text x="545" y="972.0" text-anchor="start" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="normal" font-style="normal" fill="#475569" opacity="1.0">зависимость «include»</text>
+</svg>

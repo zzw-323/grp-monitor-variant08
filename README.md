@@ -2,7 +2,7 @@
 
 ![C11](https://img.shields.io/badge/C-11-555555?logo=c&logoColor=white)
 [![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?logo=cmake&logoColor=white)](CMakeLists.txt)
-[![GoogleTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)](docs/REPORT.md#7-тестирование)
+[![GoogleTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)](docs/REPORT.md#7-测试)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 [![CMake CI](https://github.com/zzw-323/grp-monitor-variant08/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zzw-323/grp-monitor-variant08/actions/workflows/ci.yml)
@@ -326,7 +326,7 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 | `CommandsTest` | выполнение команд, кавычки, сброс, `quit`, некорректный ввод |
 
 Результат последнего прогона: `54 tests from 7 test suites`, все успешно. Подробности —
-в разделе 7 [отчёта](docs/REPORT.md).
+в разделе 7 [отчёта](docs/REPORT.md#7-测试).
 
 ## Структура проекта
 
@@ -338,7 +338,8 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 ├── tests/                  GoogleTest-тесты (C++17)
 ├── config/grp.conf         конфигурация
 ├── data/readings.csv       пример CSV-журнала
-├── docs/REPORT.md          отчёт по семестровой работе
+├── docs/REPORT.md          отчёт (китайская версия)
+├── docs/REPORT_RU.md       отчёт (русский оригинал)
 ├── docs/uml/               диаграммы (SVG, PNG)
 ├── docs/Doxyfile           конфигурация Doxygen
 ├── logs/, reports/         каталоги для результатов запуска
@@ -348,8 +349,8 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 
 ## GitHub, документация и Git
 
-- Полный отчёт: [docs/REPORT.md](docs/REPORT.md); китайский перевод —
-  [docs/REPORT_ZH.md](docs/REPORT_ZH.md).
+- Полный отчёт: [docs/REPORT.md](docs/REPORT.md) (китайская версия); русский
+  оригинал — [docs/REPORT_RU.md](docs/REPORT_RU.md).
 - Требования варианта 08: [docs/requirements/variant_08_requirements.md](docs/requirements/variant_08_requirements.md);
   китайский перевод — [docs/requirements/variant_08_requirements_zh.md](docs/requirements/variant_08_requirements_zh.md).
 - Doxygen: `docs/Doxyfile`; локально документация генерируется в

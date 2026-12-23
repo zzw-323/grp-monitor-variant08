@@ -1,5 +1,5 @@
 /**
- * @file commands.c
+ * @file commands.cpp
  * @brief Реализация команд и разбор строки ввода.
  */
 #include "grp/commands.h"

@@ -1,5 +1,5 @@
 /**
- * @file classifier.c
+ * @file classifier.cpp
  * @brief Реализация контроля порогов.
  */
 #include "grp/classifier.h"
@@ -16,12 +16,12 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
                                GrpEvaluation *evaluation)
 {
     GrpStatus overall = GRP_STATUS_NORMAL;
-    GrpSensorId sensor;
+    int sensor;
     double deviation;
 
     if (evaluation != NULL) {
         evaluation->overall = GRP_STATUS_NORMAL;
-        for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+        for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
             evaluation->sensor[sensor] = GRP_STATUS_NORMAL;
         }
         evaluation->outlet_deviation_pct = 0.0;
@@ -82,7 +82,7 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
     evaluation->gas_supply_available =
         !reading->safety_valve_tripped && reading->regulator != GRP_REGULATOR_FAILED;
 
-    for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+    for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
         overall = max_status(overall, evaluation->sensor[sensor]);
     }
     evaluation->overall = overall;

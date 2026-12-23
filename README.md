@@ -1,6 +1,6 @@
 # GRP Monitor — мониторинг газорегуляторного пункта (вариант 08)
 
-![C11](https://img.shields.io/badge/C-11-555555?logo=c&logoColor=white)
+![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)
 [![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?logo=cmake&logoColor=white)](CMakeLists.txt)
 [![GoogleTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)](docs/REPORT.md#7-测试)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -12,30 +12,28 @@
 **GitHub:** https://github.com/zzw-323/grp-monitor-variant08  
 **Документация (GitHub Pages):** https://zzw-323.github.io/grp-monitor-variant08/
 
-Консольное приложение на **C11** для регистрации, контроля и мониторинга параметров
+Консольное приложение на **C++17** для регистрации, контроля и мониторинга параметров
 газорегуляторного пункта (ГРП). Проект выполнен по семестровому заданию
 «Технологии программирования»: реализация завершённого программного продукта с
 конфигурацией, источником данных, контролем порогов, журналированием, расчётом
 производственных показателей, отчётом, UML-моделью, модульными тестами, CMake и
 Doxygen.
 
-> Исходное задание университета формулирует продукт как консольное C++-приложение.
-> В данной реализации требование заказчика уточнено до **языка C**: приложение и
-> библиотека написаны на C11, а объектно-ориентированные паттерны реализованы через
-> таблицы функций (интерфейсы в стиле C). Тесты используют GoogleTest и потому
-> собираются компилятором C++17.
+> Приложение, модульная библиотека и тесты полностью собираются как **C++17**.
+> Модульные интерфейсы оформлены через таблицы операций (function-pointer vtable),
+> что позволяет независимо заменять реализации и тестировать модули.
 
 ## Возможности
 
 | Требование варианта 08 | Реализация |
 |---|---|
-| Настройка набора датчиков, порогов и единиц | `grp/config.c`, файл `config/grp.conf`, параметры `--set key=value` |
-| Получение измерений: PRNG и чтение журнала | `grp/source.c`, `source_sim.c`, `source_file.c` |
-| Контроль порогов: норма / предупреждение / авария | `grp/classifier.c` |
-| Оповещение подписчиков: консоль и файл | `GrpEventBus`, `GrpObserver`, `src/observer.c` |
+| Настройка набора датчиков, порогов и единиц | `src/config.cpp`, файл `config/grp.conf`, параметры `--set key=value` |
+| Получение измерений: PRNG и чтение журнала | `src/source.cpp`, `src/source_sim.cpp`, `src/source_file.cpp` |
+| Контроль порогов: норма / предупреждение / авария | `src/classifier.cpp` |
+| Оповещение подписчиков: консоль и файл | `GrpEventBus`, `GrpObserver`, `src/observer.cpp` |
 | Журналирование значений и событий | консольный и файловый наблюдатели, `--log` |
-| Расчёт средних, минимумов, максимумов и интегрального расхода | `grp/stats.c` |
-| Формирование отчёта по запросу | `src/report.c`, команда `report [файл]` |
+| Расчёт средних, минимумов, максимумов и интегрального расхода | `src/stats.cpp` |
+| Формирование отчёта по запросу | `src/report.cpp`, команда `report [файл]` |
 | Суммарный расход газа и переключения линий | статистика и события `LINE_SWITCH` |
 | Отчёт о событиях ГРП и газоснабжении | разделы отчёта, события `GAS_SUPPLY_*` |
 | Не менее трёх паттернов проектирования | Adapter, Strategy, Factory Method, Observer, Command |
@@ -101,7 +99,7 @@ Doxygen.
 
 ## Сборка
 
-Требования: CMake 3.16+, компилятор C11/C++17, Doxygen (необязательно). GoogleTest
+Требования: CMake 3.16+, компилятор C++17, Doxygen (необязательно). GoogleTest
 1.14.0 уже находится в `third_party/googletest`, поэтому сеть при сборке не нужна.
 
 Одноконфигурационный генератор (Ninja, Makefiles):
@@ -334,7 +332,7 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 .
 ├── CMakeLists.txt
 ├── include/grp/            публичные заголовки
-├── src/                    реализация C11
+├── src/                    реализация C++17
 ├── tests/                  GoogleTest-тесты (C++17)
 ├── config/grp.conf         конфигурация
 ├── data/readings.csv       пример CSV-журнала
@@ -358,7 +356,7 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 - Соглашения по веткам и коммитам: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 - Пошаговая публикация и настройка GitHub: [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
 - Репозиторий опубликован: [zzw-323/grp-monitor-variant08](https://github.com/zzw-323/grp-monitor-variant08)
-  (ветки `main`, `develop` и тег `v1.0.0`; remote `origin` настроен).
+  (ветки `main`, `develop` и тег `v1.1.0`; remote `origin` настроен).
 - GitHub Actions:
   - `CMake CI` — сборка и 54 теста GoogleTest на Ubuntu/GCC и Windows/MSVC;
   - `Documentation` — сборка Doxygen и публикация на GitHub Pages;

@@ -8,9 +8,6 @@
 #include "grp/config.h"
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Результат классификации одного измерения. */
 typedef struct GrpEvaluation {
@@ -41,8 +38,5 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
 void grp_format_sensor_value(const GrpConfig *config, const GrpReading *reading,
                              GrpSensorId sensor, char *buffer, size_t size);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_CLASSIFIER_H */

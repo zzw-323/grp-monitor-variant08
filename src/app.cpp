@@ -1,5 +1,5 @@
 /**
- * @file app.c
+ * @file app.cpp
  * @brief Реализация контекста приложения.
  */
 #include "grp/app.h"

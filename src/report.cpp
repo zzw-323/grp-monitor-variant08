@@ -1,5 +1,5 @@
 /**
- * @file report.c
+ * @file report.cpp
  * @brief Реализация текстового отчёта.
  */
 #include "grp/report.h"

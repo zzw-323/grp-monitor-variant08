@@ -9,9 +9,6 @@
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Результат выполнения команды. */
 typedef enum GrpCommandStatus {
@@ -44,8 +41,5 @@ void grp_command_registry_print_help(const GrpCommandRegistry *registry, FILE *o
 /** Число зарегистрированных команд. */
 size_t grp_command_registry_count(const GrpCommandRegistry *registry);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_COMMANDS_H */

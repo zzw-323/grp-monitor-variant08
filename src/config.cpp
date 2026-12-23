@@ -1,5 +1,5 @@
 /**
- * @file config.c
+ * @file config.cpp
  * @brief Загрузка, разбор и проверка конфигурации.
  */
 #include "grp/config.h"

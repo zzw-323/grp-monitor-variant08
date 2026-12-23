@@ -7,9 +7,6 @@
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Конфигурация приложения. */
 typedef struct GrpConfig {
@@ -64,8 +61,5 @@ bool grp_config_validate(const GrpConfig *config, char *err, size_t errsz);
  */
 bool grp_config_load(const char *path, GrpConfig *config, char *err, size_t errsz);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_CONFIG_H */

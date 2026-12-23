@@ -1,10 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(grp_monitor VERSION 1.0.0 LANGUAGES C CXX)
+project(grp_monitor VERSION 1.1.0 LANGUAGES CXX)
 
-set(CMAKE_C_STANDARD 11)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -22,20 +19,20 @@ function(grp_enable_warnings target_name)
 endfunction()
 
 set(GRP_CORE_SOURCES
-    src/util.c
-    src/types.c
-    src/config.c
-    src/classifier.c
-    src/source.c
-    src/source_sim.c
-    src/source_file.c
-    src/event.c
-    src/observer.c
-    src/stats.c
-    src/engine.c
-    src/report.c
-    src/app.c
-    src/commands.c
+    src/util.cpp
+    src/types.cpp
+    src/config.cpp
+    src/classifier.cpp
+    src/source.cpp
+    src/source_sim.cpp
+    src/source_file.cpp
+    src/event.cpp
+    src/observer.cpp
+    src/stats.cpp
+    src/engine.cpp
+    src/report.cpp
+    src/app.cpp
+    src/commands.cpp
 )
 
 add_library(grp_core STATIC ${GRP_CORE_SOURCES})
@@ -47,7 +44,7 @@ if(NOT MSVC)
     target_link_libraries(grp_core PUBLIC m)
 endif()
 
-add_executable(grp-monitor src/main.c)
+add_executable(grp-monitor src/main.cpp)
 target_link_libraries(grp-monitor PRIVATE grp_core)
 grp_enable_warnings(grp-monitor)
 

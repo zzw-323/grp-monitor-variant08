@@ -1,5 +1,5 @@
 /**
- * @file engine.c
+ * @file engine.cpp
  * @brief Реализация ядра мониторинга ГРП.
  */
 #include "grp/engine.h"
@@ -194,7 +194,7 @@ bool grp_engine_process(GrpEngine *engine, const GrpReading *reading,
     GrpEvaluation evaluation;
     GrpStatus old_overall;
     GrpStatus old_status;
-    GrpSensorId sensor;
+    int sensor;
     char message[GRP_MESSAGE_SIZE];
     char sensor_value[128];
     bool previous_available;
@@ -218,16 +218,17 @@ bool grp_engine_process(GrpEngine *engine, const GrpReading *reading,
     }
 
     old_overall = engine->has_previous ? engine->last_evaluation.overall : GRP_STATUS_NORMAL;
-    for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+    for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
         old_status = engine->has_previous ? engine->last_evaluation.sensor[sensor] : GRP_STATUS_NORMAL;
         if (old_status == evaluation.sensor[sensor]) {
             continue;
         }
-        grp_format_sensor_value(&engine->config, reading, sensor, sensor_value, sizeof(sensor_value));
+        grp_format_sensor_value(&engine->config, reading, (GrpSensorId)sensor,
+                                sensor_value, sizeof(sensor_value));
         if (!engine_emit(engine, reading->timestamp_s, GRP_EVENT_PARAM_CHANGE,
                          evaluation.sensor[sensor],
                          "%s: %s -> %s; значение %s",
-                         grp_sensor_name(sensor), grp_status_name(old_status),
+                         grp_sensor_name((GrpSensorId)sensor), grp_status_name(old_status),
                          grp_status_name(evaluation.sensor[sensor]), sensor_value)) {
             failed = true;
         }

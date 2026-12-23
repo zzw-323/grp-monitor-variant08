@@ -1,5 +1,5 @@
 /**
- * @file observer.c
+ * @file observer.cpp
  * @brief Наблюдатели для консоли и текстового файла.
  */
 #include "grp/observer.h"

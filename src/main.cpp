@@ -1,5 +1,5 @@
 /**
- * @file main.c
+ * @file main.cpp
  * @brief Точка входа консольного приложения мониторинга ГРП.
  */
 #if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
@@ -29,7 +29,7 @@
 #include <unistd.h>
 #endif
 
-#define GRP_APP_VERSION "1.0.0"
+#define GRP_APP_VERSION "1.1.0"
 #define GRP_MAX_OVERRIDES 64
 #define GRP_COMMAND_BUFFER_SIZE 2048
 

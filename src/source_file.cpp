@@ -1,5 +1,5 @@
 /**
- * @file source_file.c
+ * @file source_file.cpp
  * @brief Адаптер CSV-журнала измерений к интерфейсу GrpReadingSource.
  *
  * Формат строки (девять полей, разделитель — запятая):

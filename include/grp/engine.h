@@ -10,9 +10,6 @@
 #include "grp/event.h"
 #include "grp/stats.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Непрозрачный тип ядра мониторинга. */
 typedef struct GrpEngine GrpEngine;
@@ -61,8 +58,5 @@ uint64_t grp_engine_state_sample_count(const GrpEngine *engine, GrpStatus status
 const GrpEvent *grp_engine_events(const GrpEngine *engine, size_t *count);
 uint64_t grp_engine_events_dropped(const GrpEngine *engine);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_ENGINE_H */

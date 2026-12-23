@@ -9,9 +9,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Записать сообщение об ошибке в буфер (безопасно для NULL и errsz == 0). */
 void grp_set_error(char *err, size_t errsz, const char *format, ...);
@@ -34,8 +31,5 @@ bool grp_parse_bool(const char *text, bool *out);
 /** Регистронезависимое сравнение ASCII-строк. */
 bool grp_str_ieq(const char *left, const char *right);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_UTIL_H */

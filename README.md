@@ -348,7 +348,10 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 
 ## GitHub, документация и Git
 
-- Полный отчёт: [docs/REPORT.md](docs/REPORT.md).
+- Полный отчёт: [docs/REPORT.md](docs/REPORT.md); китайский перевод —
+  [docs/REPORT_ZH.md](docs/REPORT_ZH.md).
+- Требования варианта 08: [docs/requirements/variant_08_requirements.md](docs/requirements/variant_08_requirements.md);
+  китайский перевод — [docs/requirements/variant_08_requirements_zh.md](docs/requirements/variant_08_requirements_zh.md).
 - Doxygen: `docs/Doxyfile`; локально документация генерируется в
   `docs/doxygen/html`, а в GitHub Pages её публикует workflow `Documentation`.
 - Соглашения по веткам и коммитам: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).

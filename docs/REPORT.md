@@ -132,7 +132,8 @@ pull request по шаблону и разрешение конфликтов с
 повторным прогоном тестов. Порядок действий описан в
 [GIT_WORKFLOW.md](GIT_WORKFLOW.md); CI-конфигурация — в
 `.github/workflows/ci.yml`. Публикация в удалённый репозиторий и создание pull
-request выполняются командой при подключении remote. Полный порядок публикации,
+request. Репозиторий опубликован по адресу
+https://github.com/zzw-323/grp-monitor-variant08; полный порядок публикации,
 настройки Actions, Pages, защиты веток и релизов приведён в
 [GITHUB_SETUP.md](GITHUB_SETUP.md).
 
@@ -377,9 +378,9 @@ ctest --test-dir build -C Release --output-on-failure
 
 ### 8.4. Git и GitHub
 
-Локальный Git-репозиторий инициализирован; созданы ветки `main` и `develop`,
-начальная версия зафиксирована коммитом и тегом `v1.0.0`. В проект включены
-GitHub-инфраструктура и документация:
+Репозиторий создан и опубликован: https://github.com/zzw-323/grp-monitor-variant08.
+Ветки `main` и `develop`, версия зафиксирована тегом `v1.0.0`; remote `origin`
+настроен. В проект включены GitHub-инфраструктура и документация:
 
 - `.github/workflows/ci.yml` — CMake-сборка и 54 теста GoogleTest на Ubuntu/GCC и
   Windows/MSVC;
@@ -391,9 +392,9 @@ GitHub-инфраструктура и документация:
   `CODE_OF_CONDUCT.md`, `CHANGELOG.md`;
 - пошаговая инструкция публикации — [GITHUB_SETUP.md](GITHUB_SETUP.md).
 
-Для публикации команда добавляет remote, отправляет ветки `main`/`develop` и тег
-`v1.0.0`. Ссылка на удалённый репозиторий и страницу GitHub Pages указывается в
-приложении и настройках репозитория.
+Workflow `CMake CI` проверяет сборку и тесты на двух платформах, `Documentation`
+публикует Doxygen на GitHub Pages, `Release` формирует архивы по тегу. Ссылки на
+репозиторий и страницу документации приведены в приложении.
 
 ## 9. Выводы и распределение ролей
 
@@ -427,8 +428,8 @@ GitHub-инфраструктура и документация:
 
 ### 10.1. Ссылка на репозиторий
 
-**URL:** `<указать URL удалённого Git-репозитория>`  
-**GitHub Pages:** `<указать URL страницы документации>`  
+**URL:** https://github.com/zzw-323/grp-monitor-variant08  
+**GitHub Pages:** https://zzw-323.github.io/grp-monitor-variant08/  
 **Основная ветка:** `main`  
 **Ветка разработки:** `develop`  
 **Тег версии:** `v1.0.0`

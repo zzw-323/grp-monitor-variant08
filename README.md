@@ -5,11 +5,12 @@
 [![GoogleTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)](docs/REPORT.md#7-тестирование)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-<!--
-После публикации на GitHub замените OWNER/REPO и добавьте динамические бейджи:
-[![CMake CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Documentation](https://github.com/OWNER/REPO/actions/workflows/docs.yml/badge.svg?branch=main)](https://OWNER.github.io/REPO/)
--->
+[![CMake CI](https://github.com/zzw-323/grp-monitor-variant08/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zzw-323/grp-monitor-variant08/actions/workflows/ci.yml)
+[![Documentation](https://github.com/zzw-323/grp-monitor-variant08/actions/workflows/docs.yml/badge.svg?branch=main)](https://zzw-323.github.io/grp-monitor-variant08/)
+[![Release](https://img.shields.io/github/v/release/zzw-323/grp-monitor-variant08)](https://github.com/zzw-323/grp-monitor-variant08/releases)
+
+**GitHub:** https://github.com/zzw-323/grp-monitor-variant08  
+**Документация (GitHub Pages):** https://zzw-323.github.io/grp-monitor-variant08/
 
 Консольное приложение на **C11** для регистрации, контроля и мониторинга параметров
 газорегуляторного пункта (ГРП). Проект выполнен по семестровому заданию
@@ -352,9 +353,8 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
   `docs/doxygen/html`, а в GitHub Pages её публикует workflow `Documentation`.
 - Соглашения по веткам и коммитам: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
 - Пошаговая публикация и настройка GitHub: [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
-- Локальный Git-репозиторий инициализирован (ветки `main` и `develop`). Для
-  публикации добавьте remote и отправьте ветки и тег `v1.0.0` в удалённый
-  репозиторий.
+- Репозиторий опубликован: [zzw-323/grp-monitor-variant08](https://github.com/zzw-323/grp-monitor-variant08)
+  (ветки `main`, `develop` и тег `v1.0.0`; remote `origin` настроен).
 - GitHub Actions:
   - `CMake CI` — сборка и 54 теста GoogleTest на Ubuntu/GCC и Windows/MSVC;
   - `Documentation` — сборка Doxygen и публикация на GitHub Pages;

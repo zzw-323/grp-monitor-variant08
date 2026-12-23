@@ -9,9 +9,6 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Размер буфера сообщения об ошибке. */
 #define GRP_ERROR_SIZE 256U
@@ -88,8 +85,5 @@ const char *grp_profile_name(GrpSimProfile profile);
 /** Разбор машинного имени профиля имитации. */
 bool grp_profile_parse(const char *text, GrpSimProfile *out);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_TYPES_H */

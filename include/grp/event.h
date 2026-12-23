@@ -7,9 +7,6 @@
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Тип события журнала. */
 typedef enum GrpEventType {
@@ -77,8 +74,5 @@ const char *grp_event_type_code(GrpEventType type);
 /** Русское наименование типа события. */
 const char *grp_event_type_name(GrpEventType type);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_EVENT_H */

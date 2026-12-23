@@ -9,9 +9,6 @@
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /**
  * Создать наблюдателя, выводящего события в поток.
@@ -26,8 +23,5 @@ GrpObserver *grp_console_observer_create(FILE *stream, bool print_readings);
  */
 GrpObserver *grp_file_observer_create(const char *path, char *err, size_t errsz);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_OBSERVER_H */

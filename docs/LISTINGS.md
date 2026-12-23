@@ -2,8 +2,9 @@
 
 > Список сформирован из файлов репозитория `grp-monitor-variant08`.
 
-> Полные листинги включают `CMakeLists.txt`, заголовки `include/grp/*.h`,
-> исходники `src/*.c`, тесты `tests/test_*.cpp` и `tests/test_support.h`.
+> Проект собирается как C++17. Полные листинги включают `CMakeLists.txt`,
+> заголовки `include/grp/*.h`, исходники `src/*.cpp`, тесты
+> `tests/test_*.cpp` и вспомогательный файл `tests/test_support.h`.
 
 ## Состав
 
@@ -20,21 +21,21 @@
 - `include/grp/stats.h`
 - `include/grp/types.h`
 - `include/grp/util.h`
-- `src/app.c`
-- `src/classifier.c`
-- `src/commands.c`
-- `src/config.c`
-- `src/engine.c`
-- `src/event.c`
-- `src/main.c`
-- `src/observer.c`
-- `src/report.c`
-- `src/source.c`
-- `src/source_file.c`
-- `src/source_sim.c`
-- `src/stats.c`
-- `src/types.c`
-- `src/util.c`
+- `src/app.cpp`
+- `src/classifier.cpp`
+- `src/commands.cpp`
+- `src/config.cpp`
+- `src/engine.cpp`
+- `src/event.cpp`
+- `src/main.cpp`
+- `src/observer.cpp`
+- `src/report.cpp`
+- `src/source.cpp`
+- `src/source_file.cpp`
+- `src/source_sim.cpp`
+- `src/stats.cpp`
+- `src/types.cpp`
+- `src/util.cpp`
 - `tests/test_classifier.cpp`
 - `tests/test_commands.cpp`
 - `tests/test_config.cpp`
@@ -49,11 +50,8 @@
 `````cmake
 cmake_minimum_required(VERSION 3.16)
 
-project(grp_monitor VERSION 1.0.0 LANGUAGES C CXX)
+project(grp_monitor VERSION 1.1.0 LANGUAGES CXX)
 
-set(CMAKE_C_STANDARD 11)
-set(CMAKE_C_STANDARD_REQUIRED ON)
-set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -71,20 +69,20 @@ function(grp_enable_warnings target_name)
 endfunction()
 
 set(GRP_CORE_SOURCES
-    src/util.c
-    src/types.c
-    src/config.c
-    src/classifier.c
-    src/source.c
-    src/source_sim.c
-    src/source_file.c
-    src/event.c
-    src/observer.c
-    src/stats.c
-    src/engine.c
-    src/report.c
-    src/app.c
-    src/commands.c
+    src/util.cpp
+    src/types.cpp
+    src/config.cpp
+    src/classifier.cpp
+    src/source.cpp
+    src/source_sim.cpp
+    src/source_file.cpp
+    src/event.cpp
+    src/observer.cpp
+    src/stats.cpp
+    src/engine.cpp
+    src/report.cpp
+    src/app.cpp
+    src/commands.cpp
 )
 
 add_library(grp_core STATIC ${GRP_CORE_SOURCES})
@@ -96,7 +94,7 @@ if(NOT MSVC)
     target_link_libraries(grp_core PUBLIC m)
 endif()
 
-add_executable(grp-monitor src/main.c)
+add_executable(grp-monitor src/main.cpp)
 target_link_libraries(grp-monitor PRIVATE grp_core)
 grp_enable_warnings(grp-monitor)
 
@@ -156,7 +154,7 @@ install(TARGETS grp-monitor RUNTIME DESTINATION bin)
 
 ## include/grp/app.h
 
-`````c
+`````cpp
 /**
  * @file app.h
  * @brief Состояние приложения и общие операции чтения/вывода.
@@ -169,9 +167,6 @@ install(TARGETS grp-monitor RUNTIME DESTINATION bin)
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Контекст консольного приложения. */
 typedef struct GrpApplication {
@@ -219,16 +214,13 @@ void grp_app_print_statistics(const GrpApplication *app, FILE *output);
 /** Напечатать последние события (max_events == 0 — все). */
 void grp_app_print_events(const GrpApplication *app, size_t max_events, FILE *output);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_APP_H */
 `````
 
 ## include/grp/classifier.h
 
-`````c
+`````cpp
 /**
  * @file classifier.h
  * @brief Контроль порогов и классификация состояния ГРП.
@@ -239,9 +231,6 @@ void grp_app_print_events(const GrpApplication *app, size_t max_events, FILE *ou
 #include "grp/config.h"
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Результат классификации одного измерения. */
 typedef struct GrpEvaluation {
@@ -272,16 +261,13 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
 void grp_format_sensor_value(const GrpConfig *config, const GrpReading *reading,
                              GrpSensorId sensor, char *buffer, size_t size);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_CLASSIFIER_H */
 `````
 
 ## include/grp/commands.h
 
-`````c
+`````cpp
 /**
  * @file commands.h
  * @brief Команды консольного интерфейса (паттерн Command).
@@ -293,9 +279,6 @@ void grp_format_sensor_value(const GrpConfig *config, const GrpReading *reading,
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Результат выполнения команды. */
 typedef enum GrpCommandStatus {
@@ -328,16 +311,13 @@ void grp_command_registry_print_help(const GrpCommandRegistry *registry, FILE *o
 /** Число зарегистрированных команд. */
 size_t grp_command_registry_count(const GrpCommandRegistry *registry);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_COMMANDS_H */
 `````
 
 ## include/grp/config.h
 
-`````c
+`````cpp
 /**
  * @file config.h
  * @brief Конфигурация набора датчиков, порогов, единиц измерения и имитации.
@@ -347,9 +327,6 @@ size_t grp_command_registry_count(const GrpCommandRegistry *registry);
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Конфигурация приложения. */
 typedef struct GrpConfig {
@@ -404,16 +381,13 @@ bool grp_config_validate(const GrpConfig *config, char *err, size_t errsz);
  */
 bool grp_config_load(const char *path, GrpConfig *config, char *err, size_t errsz);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_CONFIG_H */
 `````
 
 ## include/grp/engine.h
 
-`````c
+`````cpp
 /**
  * @file engine.h
  * @brief Ядро мониторинга: классификация, события, статистика.
@@ -426,9 +400,6 @@ bool grp_config_load(const char *path, GrpConfig *config, char *err, size_t errs
 #include "grp/event.h"
 #include "grp/stats.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Непрозрачный тип ядра мониторинга. */
 typedef struct GrpEngine GrpEngine;
@@ -477,16 +448,13 @@ uint64_t grp_engine_state_sample_count(const GrpEngine *engine, GrpStatus status
 const GrpEvent *grp_engine_events(const GrpEngine *engine, size_t *count);
 uint64_t grp_engine_events_dropped(const GrpEngine *engine);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_ENGINE_H */
 `````
 
 ## include/grp/event.h
 
-`````c
+`````cpp
 /**
  * @file event.h
  * @brief События, шина событий и интерфейс наблюдателей (паттерн Observer).
@@ -496,9 +464,6 @@ uint64_t grp_engine_events_dropped(const GrpEngine *engine);
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Тип события журнала. */
 typedef enum GrpEventType {
@@ -566,16 +531,13 @@ const char *grp_event_type_code(GrpEventType type);
 /** Русское наименование типа события. */
 const char *grp_event_type_name(GrpEventType type);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_EVENT_H */
 `````
 
 ## include/grp/observer.h
 
-`````c
+`````cpp
 /**
  * @file observer.h
  * @brief Готовые наблюдатели: консоль и текстовый журнал.
@@ -587,9 +549,6 @@ const char *grp_event_type_name(GrpEventType type);
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /**
  * Создать наблюдателя, выводящего события в поток.
@@ -604,16 +563,13 @@ GrpObserver *grp_console_observer_create(FILE *stream, bool print_readings);
  */
 GrpObserver *grp_file_observer_create(const char *path, char *err, size_t errsz);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_OBSERVER_H */
 `````
 
 ## include/grp/report.h
 
-`````c
+`````cpp
 /**
  * @file report.h
  * @brief Формирование текстового отчёта о работе ГРП.
@@ -625,9 +581,6 @@ GrpObserver *grp_file_observer_create(const char *path, char *err, size_t errsz)
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Записать отчёт в открытый текстовый поток. */
 bool grp_report_write(const GrpEngine *engine, FILE *output, char *err, size_t errsz);
@@ -635,16 +588,13 @@ bool grp_report_write(const GrpEngine *engine, FILE *output, char *err, size_t e
 /** Сформировать отчёт и сохранить его в файл (UTF-8). */
 bool grp_report_save(const GrpEngine *engine, const char *path, char *err, size_t errsz);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_REPORT_H */
 `````
 
 ## include/grp/source.h
 
-`````c
+`````cpp
 /**
  * @file source.h
  * @brief Интерфейс источников измерений, фабрика и реализации.
@@ -660,9 +610,6 @@ bool grp_report_save(const GrpEngine *engine, const char *path, char *err, size_
 #include "grp/config.h"
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Вид источника измерений. */
 typedef enum GrpSourceKind {
@@ -680,7 +627,7 @@ typedef enum GrpSourceResult {
 struct GrpReadingSource;
 typedef struct GrpReadingSource GrpReadingSource;
 
-/** Указатели операций источника (интерфейс в стиле C). */
+/** Указатели операций источника (таблица операций). */
 typedef struct GrpReadingSourceOps {
     const char *name;
     GrpSourceResult (*next)(GrpReadingSource *source, GrpReading *out,
@@ -722,16 +669,13 @@ const char *grp_source_name(const GrpReadingSource *source);
 /** Имя вида источника. */
 const char *grp_source_kind_name(GrpSourceKind kind);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_SOURCE_H */
 `````
 
 ## include/grp/stats.h
 
-`````c
+`````cpp
 /**
  * @file stats.h
  * @brief Производные показатели измерений за интервал.
@@ -741,9 +685,6 @@ const char *grp_source_kind_name(GrpSourceKind kind);
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Статистика одного числового ряда. */
 typedef struct GrpSeriesStats {
@@ -790,16 +731,13 @@ double grp_series_average(const GrpSeriesStats *series);
 /** Длительность интервала, с (0 при отсутствии данных). */
 double grp_stats_duration_seconds(const GrpStatistics *stats);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_STATS_H */
 `````
 
 ## include/grp/types.h
 
-`````c
+`````cpp
 /**
  * @file types.h
  * @brief Базовые типы предметной области газорегуляторного пункта (ГРП).
@@ -811,9 +749,6 @@ double grp_stats_duration_seconds(const GrpStatistics *stats);
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Размер буфера сообщения об ошибке. */
 #define GRP_ERROR_SIZE 256U
@@ -890,16 +825,13 @@ const char *grp_profile_name(GrpSimProfile profile);
 /** Разбор машинного имени профиля имитации. */
 bool grp_profile_parse(const char *text, GrpSimProfile *out);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_TYPES_H */
 `````
 
 ## include/grp/util.h
 
-`````c
+`````cpp
 /**
  * @file util.h
  * @brief Вспомогательные функции разбора и диагностики.
@@ -911,9 +843,6 @@ bool grp_profile_parse(const char *text, GrpSimProfile *out);
 #include <stddef.h>
 #include <stdint.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Записать сообщение об ошибке в буфер (безопасно для NULL и errsz == 0). */
 void grp_set_error(char *err, size_t errsz, const char *format, ...);
@@ -936,18 +865,15 @@ bool grp_parse_bool(const char *text, bool *out);
 /** Регистронезависимое сравнение ASCII-строк. */
 bool grp_str_ieq(const char *left, const char *right);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_UTIL_H */
 `````
 
-## src/app.c
+## src/app.cpp
 
-`````c
+`````cpp
 /**
- * @file app.c
+ * @file app.cpp
  * @brief Реализация контекста приложения.
  */
 #include "grp/app.h"
@@ -1213,11 +1139,11 @@ void grp_app_print_events(const GrpApplication *app, size_t max_events, FILE *ou
 }
 `````
 
-## src/classifier.c
+## src/classifier.cpp
 
-`````c
+`````cpp
 /**
- * @file classifier.c
+ * @file classifier.cpp
  * @brief Реализация контроля порогов.
  */
 #include "grp/classifier.h"
@@ -1234,12 +1160,12 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
                                GrpEvaluation *evaluation)
 {
     GrpStatus overall = GRP_STATUS_NORMAL;
-    GrpSensorId sensor;
+    int sensor;
     double deviation;
 
     if (evaluation != NULL) {
         evaluation->overall = GRP_STATUS_NORMAL;
-        for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+        for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
             evaluation->sensor[sensor] = GRP_STATUS_NORMAL;
         }
         evaluation->outlet_deviation_pct = 0.0;
@@ -1300,7 +1226,7 @@ GrpStatus grp_classify_reading(const GrpConfig *config, const GrpReading *readin
     evaluation->gas_supply_available =
         !reading->safety_valve_tripped && reading->regulator != GRP_REGULATOR_FAILED;
 
-    for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+    for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
         overall = max_status(overall, evaluation->sensor[sensor]);
     }
     evaluation->overall = overall;
@@ -1348,11 +1274,11 @@ void grp_format_sensor_value(const GrpConfig *config, const GrpReading *reading,
 }
 `````
 
-## src/commands.c
+## src/commands.cpp
 
-`````c
+`````cpp
 /**
- * @file commands.c
+ * @file commands.cpp
  * @brief Реализация команд и разбор строки ввода.
  */
 #include "grp/commands.h"
@@ -1762,11 +1688,11 @@ GrpCommandStatus grp_command_registry_execute(GrpCommandRegistry *registry,
 }
 `````
 
-## src/config.c
+## src/config.cpp
 
-`````c
+`````cpp
 /**
- * @file config.c
+ * @file config.cpp
  * @brief Загрузка, разбор и проверка конфигурации.
  */
 #include "grp/config.h"
@@ -2192,11 +2118,11 @@ bool grp_config_load(const char *path, GrpConfig *config, char *err, size_t errs
 }
 `````
 
-## src/engine.c
+## src/engine.cpp
 
-`````c
+`````cpp
 /**
- * @file engine.c
+ * @file engine.cpp
  * @brief Реализация ядра мониторинга ГРП.
  */
 #include "grp/engine.h"
@@ -2391,7 +2317,7 @@ bool grp_engine_process(GrpEngine *engine, const GrpReading *reading,
     GrpEvaluation evaluation;
     GrpStatus old_overall;
     GrpStatus old_status;
-    GrpSensorId sensor;
+    int sensor;
     char message[GRP_MESSAGE_SIZE];
     char sensor_value[128];
     bool previous_available;
@@ -2415,16 +2341,17 @@ bool grp_engine_process(GrpEngine *engine, const GrpReading *reading,
     }
 
     old_overall = engine->has_previous ? engine->last_evaluation.overall : GRP_STATUS_NORMAL;
-    for (sensor = (GrpSensorId)0; sensor < GRP_SENSOR_COUNT; ++sensor) {
+    for (sensor = 0; sensor < (int)GRP_SENSOR_COUNT; ++sensor) {
         old_status = engine->has_previous ? engine->last_evaluation.sensor[sensor] : GRP_STATUS_NORMAL;
         if (old_status == evaluation.sensor[sensor]) {
             continue;
         }
-        grp_format_sensor_value(&engine->config, reading, sensor, sensor_value, sizeof(sensor_value));
+        grp_format_sensor_value(&engine->config, reading, (GrpSensorId)sensor,
+                                sensor_value, sizeof(sensor_value));
         if (!engine_emit(engine, reading->timestamp_s, GRP_EVENT_PARAM_CHANGE,
                          evaluation.sensor[sensor],
                          "%s: %s -> %s; значение %s",
-                         grp_sensor_name(sensor), grp_status_name(old_status),
+                         grp_sensor_name((GrpSensorId)sensor), grp_status_name(old_status),
                          grp_status_name(evaluation.sensor[sensor]), sensor_value)) {
             failed = true;
         }
@@ -2565,11 +2492,11 @@ uint64_t grp_engine_events_dropped(const GrpEngine *engine)
 }
 `````
 
-## src/event.c
+## src/event.cpp
 
-`````c
+`````cpp
 /**
- * @file event.c
+ * @file event.cpp
  * @brief Реализация шины событий.
  */
 #include "grp/event.h"
@@ -2700,11 +2627,11 @@ const char *grp_event_type_name(GrpEventType type)
 }
 `````
 
-## src/main.c
+## src/main.cpp
 
-`````c
+`````cpp
 /**
- * @file main.c
+ * @file main.cpp
  * @brief Точка входа консольного приложения мониторинга ГРП.
  */
 #if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
@@ -2734,7 +2661,7 @@ const char *grp_event_type_name(GrpEventType type)
 #include <unistd.h>
 #endif
 
-#define GRP_APP_VERSION "1.0.0"
+#define GRP_APP_VERSION "1.1.0"
 #define GRP_MAX_OVERRIDES 64
 #define GRP_COMMAND_BUFFER_SIZE 2048
 
@@ -3175,11 +3102,11 @@ cleanup:
 }
 `````
 
-## src/observer.c
+## src/observer.cpp
 
-`````c
+`````cpp
 /**
- * @file observer.c
+ * @file observer.cpp
  * @brief Наблюдатели для консоли и текстового файла.
  */
 #include "grp/observer.h"
@@ -3344,11 +3271,11 @@ GrpObserver *grp_file_observer_create(const char *path, char *err, size_t errsz)
 }
 `````
 
-## src/report.c
+## src/report.cpp
 
-`````c
+`````cpp
 /**
- * @file report.c
+ * @file report.cpp
  * @brief Реализация текстового отчёта.
  */
 #include "grp/report.h"
@@ -3530,11 +3457,11 @@ bool grp_report_save(const GrpEngine *engine, const char *path, char *err, size_
 }
 `````
 
-## src/source.c
+## src/source.cpp
 
-`````c
+`````cpp
 /**
- * @file source.c
+ * @file source.cpp
  * @brief Фабрика источников и общие операции интерфейса.
  */
 #include "grp/source.h"
@@ -3599,11 +3526,11 @@ GrpReadingSource *grp_source_factory_create(GrpSourceKind kind,
 }
 `````
 
-## src/source_file.c
+## src/source_file.cpp
 
-`````c
+`````cpp
 /**
- * @file source_file.c
+ * @file source_file.cpp
  * @brief Адаптер CSV-журнала измерений к интерфейсу GrpReadingSource.
  *
  * Формат строки (девять полей, разделитель — запятая):
@@ -3854,11 +3781,11 @@ GrpReadingSource *grp_source_create_file(const char *path, char *err, size_t err
 }
 `````
 
-## src/source_sim.c
+## src/source_sim.cpp
 
-`````c
+`````cpp
 /**
- * @file source_sim.c
+ * @file source_sim.cpp
  * @brief Имитационный источник измерений: Strategy и Factory Method.
  */
 #include "grp/source.h"
@@ -4107,11 +4034,11 @@ GrpReadingSource *grp_source_create_simulation(const GrpConfig *config,
 }
 `````
 
-## src/stats.c
+## src/stats.cpp
 
-`````c
+`````cpp
 /**
- * @file stats.c
+ * @file stats.cpp
  * @brief Реализация накопления статистики.
  */
 #include "grp/stats.h"
@@ -4191,11 +4118,11 @@ double grp_stats_duration_seconds(const GrpStatistics *stats)
 }
 `````
 
-## src/types.c
+## src/types.cpp
 
-`````c
+`````cpp
 /**
- * @file types.c
+ * @file types.cpp
  * @brief Строковые представления и разбор перечислений предметной области.
  */
 #include "grp/types.h"
@@ -4347,11 +4274,11 @@ bool grp_profile_parse(const char *text, GrpSimProfile *out)
 }
 `````
 
-## src/util.c
+## src/util.cpp
 
-`````c
+`````cpp
 /**
- * @file util.c
+ * @file util.cpp
  * @brief Реализация вспомогательных функций разбора.
  */
 #include "grp/util.h"
@@ -5865,7 +5792,7 @@ TEST(StatsTest, ResetClearsAllSeries)
 
 ## tests/test_support.h
 
-`````c
+`````cpp
 #ifndef GRP_TEST_SUPPORT_H
 #define GRP_TEST_SUPPORT_H
 

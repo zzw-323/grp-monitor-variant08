@@ -71,12 +71,11 @@
 
 *课程任务书摘录：产品要求与强制性技术要求。*
 
-### 2.3 实现语言说明
+### 2.3 C++17 实现
 
-任务书中规定的是 C++ 控制台应用。经与指导教师确认，本次源代码采用 **C11** 实现。
-面向对象的设计思想仍然保留：接口通过带操作函数表的结构体（函数指针 vtable）
-表示，Adapter、Strategy、Factory Method、Observer 和 Command 模式均不依赖类继承。
-GoogleTest 测试本身需要 C++，因此测试代码使用 C++17；这不改变主要产品所用的语言。
+模块库 `grp_core`、控制台程序 `grp-monitor` 和 GoogleTest 测试均以 **C++17**
+编译。模块接口使用操作表（函数指针 vtable），以保持模块边界清晰并便于独立
+替换实现。
 
 ### 2.4 报告结构要求
 
@@ -95,11 +94,11 @@ GoogleTest 测试本身需要 C++，因此测试代码使用 C++17；这不改�
 |---|---|---|
 | 1 | 分析题目 08 的要求 | 参数、阈值、事件清单 |
 | 2 | 架构与 UML 设计 | 用例图、类图、顺序图、状态图 |
-| 3 | 配置文件和配置解析 | `config.c`、`config/grp.conf` |
+| 3 | 配置文件和配置解析 | `config.cpp`、`config/grp.conf` |
 | 4 | 测量数据源 | PRNG 仿真、CSV 适配器、工厂、策略 |
 | 5 | 监控核心 | 分类器、事件、观察者、统计 |
-| 6 | 派生指标与报告 | `stats.c`、`report.c` |
-| 7 | 控制台界面和命令 | `main.c`、`commands.c`、`app.c` |
+| 6 | 派生指标与报告 | `stats.cpp`、`report.cpp` |
+| 7 | 控制台界面和命令 | `main.cpp`、`commands.cpp`、`app.cpp` |
 | 8 | 模块测试 | 54 个 GoogleTest 测试 |
 | 9 | 构建与文档 | CMake、Doxygen、README、报告 |
 | 10 | 演示与答辩 | `mixed` 场景、CSV、报告 |
@@ -121,7 +120,7 @@ GoogleTest 测试本身需要 C++，因此测试代码使用 C++17；这不改�
 |---|---|---|
 | 对阈值的理解不一致 | 分类错误 | 在配置中建立规则表，并测试边界值 |
 | CSV 解析错误 | 丢失测量数据 | 错误信息包含行号，测试 BOM、CRLF 和字段错误 |
-| C 语言实现设计模式的难度 | 代码混乱 | 统一使用 `ops` 接口风格，隔离各模块 |
+| 设计模式与显式接口的复杂度 | 代码混乱 | 统一使用 `ops` 接口风格，隔离各模块 |
 | 事件不断累积 | 内存增长 | 通过 `history_limit` 限制历史长度，并统计丢弃事件数 |
 | 集成错误 | 构建失败 | 使用 CMake、CI 配置和 Engine/Commands 端到端测试 |
 | 仿真结果不可复现 | 结果不一致 | 使用确定性的 `xorshift32` 和固定 seed |
@@ -192,9 +191,9 @@ Actions、Pages、分支保护和 Release 设置见 [GITHUB_SETUP.md](GITHUB_SET
 | Observer | `GrpEventBus`、`GrpObserver`、`ConsoleObserver`、`FileObserver` | 通知订阅者参数值和事件 | 日志和屏幕可独立接入，新增接收者方便 |
 | Command | `GrpCommandRegistry`、`GrpCommand` 以及 `read`/`report`/`reset` 等命令 | 封装用户请求 | 统一解析、帮助显示和界面扩展 |
 
-在 C 语言中，接口用操作结构体定义。例如，数据源接口如下：
+模块接口使用操作结构体定义。例如，数据源接口如下：
 
-```c
+```cpp
 typedef struct GrpReadingSourceOps {
     const char *name;
     GrpSourceResult (*next)(GrpReadingSource *source, GrpReading *out,
@@ -203,8 +202,8 @@ typedef struct GrpReadingSourceOps {
 } GrpReadingSourceOps;
 ```
 
-具体实现填充操作函数表，核心只与 `GrpReadingSource *` 交互。这样在不使用继承的
-情况下保留了 Adapter 模式的优势。`GrpSimStrategy`（策略）、`GrpObserver`
+具体实现填充操作函数表，核心只与 `GrpReadingSource *` 交互。这样保持了统一的
+接口并便于替换实现。`GrpSimStrategy`（策略）、`GrpObserver`
 （包含 `on_event`/`destroy` 的表）和 `GrpCommandOps`（名称、帮助、execute）
 也采用类似结构。
 
@@ -224,18 +223,18 @@ typedef struct GrpReadingSourceOps {
 
 | 文件 | 用途 |
 |---|---|
-| `include/grp/types.h`、`src/types.c` | 领域类型及其字符串表示 |
-| `include/grp/config.h`、`src/config.c` | 默认值、INI 解析、校验 |
-| `include/grp/classifier.h`、`src/classifier.c` | 阈值判断和 `GrpEvaluation` 计算 |
-| `include/grp/source.h`、`src/source*.c` | 数据源接口、PRNG 仿真、CSV |
-| `include/grp/event.h`、`src/event.c` | 事件和 Observer 事件总线 |
-| `include/grp/observer.h`、`src/observer.c` | 控制台和文件观察者 |
-| `include/grp/engine.h`、`src/engine.c` | 处理核心、状态转换、日志、计数器 |
-| `include/grp/stats.h`、`src/stats.c` | 平均值、最小值/最大值、流量积分 |
-| `include/grp/report.h`、`src/report.c` | 文本报告 |
-| `include/grp/app.h`、`src/app.c` | 数据读取、状态和统计输出 |
-| `include/grp/commands.h`、`src/commands.c` | 命令注册表和参数解析 |
-| `src/main.c` | CLI、REPL、配置和观察者 |
+| `include/grp/types.h`、`src/types.cpp` | 领域类型及其字符串表示 |
+| `include/grp/config.h`、`src/config.cpp` | 默认值、INI 解析、校验 |
+| `include/grp/classifier.h`、`src/classifier.cpp` | 阈值判断和 `GrpEvaluation` 计算 |
+| `include/grp/source.h`、`src/source*.cpp` | 数据源接口、PRNG 仿真、CSV |
+| `include/grp/event.h`、`src/event.cpp` | 事件和 Observer 事件总线 |
+| `include/grp/observer.h`、`src/observer.cpp` | 控制台和文件观察者 |
+| `include/grp/engine.h`、`src/engine.cpp` | 处理核心、状态转换、日志、计数器 |
+| `include/grp/stats.h`、`src/stats.cpp` | 平均值、最小值/最大值、流量积分 |
+| `include/grp/report.h`、`src/report.cpp` | 文本报告 |
+| `include/grp/app.h`、`src/app.cpp` | 数据读取、状态和统计输出 |
+| `include/grp/commands.h`、`src/commands.cpp` | 命令注册表和参数解析 |
+| `src/main.cpp` | CLI、REPL、配置和观察者 |
 | `tests/test_*.cpp` | GoogleTest 测试集 |
 
 ### 6.2 分类与状态转换
@@ -274,8 +273,8 @@ deltaV = ((Q[i-1] + Q[i]) / 2) * (deltaT / 3600)
 
 ### 6.5 控制台界面
 
-`main.c` 解析参数、加载配置、应用 `--set` 和命令行选项，创建数据源、核心和观察者。
-在交互模式下，`commands.c` 对输入行进行分词并支持引号，在注册表中查找命令并调用
+`main.cpp` 解析参数、加载配置、应用 `--set` 和命令行选项，创建数据源、核心和观察者。
+在交互模式下，`commands.cpp` 对输入行进行分词并支持引号，在注册表中查找命令并调用
 `execute()`。`read` 命令使用 `default_cycles`；不带参数的 `report` 将报告打印到
 输出流，带参数时保存到文件。`reset` 命令清空当前统计区间，但保留最后一次测量，
 以便正确检测状态转换。
@@ -314,7 +313,7 @@ deltaV = ((Q[i-1] + Q[i]) / 2) * (deltaT / 3600)
 
 ### 8.1 构建
 
-要求：CMake 3.16 及以上、C11/C++17 编译器、Doxygen（可选）。GoogleTest 1.14.0
+要求：CMake 3.16 及以上、C++17 编译器、Doxygen（可选）。GoogleTest 1.14.0
 已包含在 `third_party/googletest` 中。
 
 ```sh
@@ -354,7 +353,7 @@ ctest --test-dir build -C Release --output-on-failure
 ### 8.4 Git 与 GitHub
 
 仓库已创建并公开：https://github.com/zzw-323/grp-monitor-variant08。
-当前包含 `main` 和 `develop` 分支，版本由标签 `v1.0.0` 标记，已配置 remote `origin`。
+当前包含 `main` 和 `develop` 分支，版本由标签 `v1.1.0` 标记，已配置 remote `origin`。
 项目包含以下 GitHub 基础设施和文档：
 
 - `.github/workflows/ci.yml` —— 在 Ubuntu/GCC 和 Windows/MSVC 上执行 CMake 构建和
@@ -376,8 +375,7 @@ GitHub Pages，`Release` 按标签生成归档。仓库和文档页面链接见�
 
 - 实现了任务书第 3 节的全部功能：配置、两种数据源、日志记录、阈值控制、订阅者
   通知、统计和报告。
-- 应用了五种设计模式；C 语言风格的接口在不使用继承的前提下保持了可扩展性，并
-  避免了全局状态。
+- 应用了五种设计模式；统一的操作表接口保持了可扩展性，并避免了全局状态。
 - UML 模型与模块和类型名称一致；顺序图和状态图解释了关键场景。
 - CMake 构建、54 个 GoogleTest 测试和 Doxygen 文档证明项目可运行且可复现。
 - 方案限制：本应用完成监控和计算，但不控制实际阀门；供气状态由安全阀和调压器
@@ -402,7 +400,7 @@ GitHub Pages，`Release` 按标签生成归档。仓库和文档页面链接见�
 **GitHub Pages：** https://zzw-323.github.io/grp-monitor-variant08/  
 **主分支：** `main`  
 **开发分支：** `develop`  
-**版本标签：** `v1.0.0`
+**版本标签：** `v1.1.0`
 
 ### 10.2 交付内容
 
@@ -425,7 +423,7 @@ GitHub Pages，`Release` 按标签生成归档。仓库和文档页面链接见�
 
 出口压力控制：
 
-```c
+```cpp
 if (deviation >= config->outlet_alarm_pct) {
     evaluation->sensor[GRP_SENSOR_PRESSURE_OUT] = GRP_STATUS_ALARM;
 } else if (deviation >= config->outlet_warn_pct) {
@@ -435,7 +433,7 @@ if (deviation >= config->outlet_alarm_pct) {
 
 事件发布与订阅者通知：
 
-```c
+```cpp
 static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type,
                         GrpStatus severity, const char *format, ...)
 {
@@ -509,5 +507,5 @@ static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type
 
 所有源文件与测试代码的完整清单见 [LISTINGS.md](LISTINGS.md)。
 
-清单包含 `CMakeLists.txt`、`include/grp/*.h`、`src/*.c`、`tests/test_*.cpp`
+清单包含 `CMakeLists.txt`、`include/grp/*.h`、`src/*.cpp`、`tests/test_*.cpp`
 以及辅助文件 `tests/test_support.h`。

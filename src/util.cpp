@@ -1,5 +1,5 @@
 /**
- * @file util.c
+ * @file util.cpp
  * @brief Реализация вспомогательных функций разбора.
  */
 #include "grp/util.h"

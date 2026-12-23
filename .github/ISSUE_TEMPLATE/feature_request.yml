@@ -1,0 +1,70 @@
+name: Предложение функциональности
+description: Новая возможность или улучшение существующего поведения
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите задачу, а не только готовое решение: это поможет выбрать
+        архитектурно совместимый способ реализации.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Проблема или потребность
+      description: Какую задачу пользователя или оператора ГРП нужно решить?
+      placeholder: |
+        Например: нужен экспорт событий в CSV для внешней отчётности.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+      description: Опишите желаемое поведение, команду или формат данных.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Рассмотренные альтернативы
+      description: Другие варианты и причины, по которым они не подходят.
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Дополнительный контекст
+      description: Ссылки на требования, примеры входных данных, диаграммы или скриншоты.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Область изменений
+      options:
+        - Ядро и классификация
+        - Источники данных
+        - Журналирование и наблюдатели
+        - Отчёт и статистика
+        - CLI и команды
+        - Сборка, тесты, документация
+        - Другое
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверка
+      options:
+        - label: Я проверил существующие issues и не нашёл дубликат
+          required: true
+        - label: Предложение не противоречит требованиям варианта 08
+          required: false

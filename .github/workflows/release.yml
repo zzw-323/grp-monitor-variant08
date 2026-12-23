@@ -1,0 +1,107 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build package (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86_64
+            os: ubuntu-latest
+            package_glob: "dist/*.tar.gz"
+          - name: Windows x64
+            os: windows-latest
+            package_glob: "dist/*.zip"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGRP_BUILD_TESTS=ON
+
+      - name: Build
+        run: cmake --build build --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build -C Release --output-on-failure
+
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME}"
+          name="grp-monitor-${version}-linux-x86_64"
+          stage="dist/${name}"
+          mkdir -p "${stage}"
+          cp build/grp-monitor README.md LICENSE CHANGELOG.md CONTRIBUTING.md \
+             CODE_OF_CONDUCT.md SECURITY.md "${stage}/"
+          cp -r config data docs "${stage}/"
+          tar -C dist -czf "dist/${name}.tar.gz" "${name}"
+
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}"
+          $name = "grp-monitor-$version-windows-x64"
+          $stage = "dist/$name"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "build\Release\grp-monitor.exe" $stage
+          Copy-Item README.md, LICENSE, CHANGELOG.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md, SECURITY.md $stage
+          Copy-Item config, data, docs $stage -Recurse
+          Compress-Archive -Path $stage -DestinationPath "dist/$name.zip" -CompressionLevel Optimal
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: grp-monitor-${{ matrix.os }}
+          path: ${{ matrix.package_glob }}
+          if-no-files-found: error
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum *.zip *.tar.gz > SHA256SUMS.txt
+          ls -lh
+
+      - name: Create or update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/*.zip dist/*.tar.gz dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$TAG" \
+              dist/*.zip dist/*.tar.gz dist/SHA256SUMS.txt \
+              --title "GRP Monitor $TAG" \
+              --generate-notes
+          fi

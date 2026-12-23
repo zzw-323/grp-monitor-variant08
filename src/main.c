@@ -2,6 +2,10 @@
  * @file main.c
  * @brief Точка входа консольного приложения мониторинга ГРП.
  */
+#if !defined(_WIN32) && !defined(_POSIX_C_SOURCE)
+#define _POSIX_C_SOURCE 200809L
+#endif
+
 #include "grp/app.h"
 #include "grp/commands.h"
 #include "grp/config.h"
@@ -86,7 +90,7 @@ static bool stdin_is_interactive(void)
 #if defined(_WIN32)
     return _isatty(_fileno(stdin)) != 0;
 #else
-    return isatty(fileno(stdin)) != 0;
+    return isatty(STDIN_FILENO) != 0;
 #endif
 }
 

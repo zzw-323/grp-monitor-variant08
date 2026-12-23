@@ -8,14 +8,10 @@
 
 ---
 
-**Выполнили:**
+**Выполнил:** Чжан Цзывэнь
 
-1. ____________________________ — ____________________________
-2. ____________________________ — ____________________________
-3. ____________________________ — ____________________________
-
-**Группа:** __________________  
-**Проверил:** __________________  
+**Группа:** P-367  
+**Проверил:** Канашев Евгений Александрович  
 **Год:** 2026
 
 ---
@@ -350,7 +346,8 @@ GCC 16.2. Сборка проходит без предупреждений ко
 
 Тестовые примеры покрывают ключевые риски: неверные пороги, граничные значения,
 форматы CSV, потерю газа, повторные события, переполнение истории, сброс
-интервала, ошибки командной строки и некорректные пути.
+интервала, ошибки командной строки и некорректные пути. Полный перечень 54 тестов
+приведён в приложении 10.4.
 
 ## 8. Сборка и документация
 
@@ -434,12 +431,12 @@ Workflow `CMake CI` проверяет сборку и тесты на двух 
 
 | Роль | Ответственность | Исполнитель |
 |---|---|---|
-| Аналитик/архитектор | требования, UML, паттерны, API | __________________ |
-| Разработчик ядра | конфигурация, классификатор, источники, события, статистика, отчёт | __________________ |
-| Разработчик интерфейса и тестировщик | CLI, команды, GoogleTest, CMake, Doxygen, документация | __________________ |
+| Аналитик/архитектор | требования, UML, паттерны, API | Чжан Цзывэнь |
+| Разработчик ядра | конфигурация, классификатор, источники, события, статистика, отчёт | Чжан Цзывэнь |
+| Разработчик интерфейса и тестировщик | CLI, команды, GoogleTest, CMake, Doxygen, документация | Чжан Цзывэнь |
 
-При равном вкладе участников итоговая оценка распределяется одинаково; фактическое
-распределение ролей и ФИО фиксируются на титульном листе и при защите.
+Фактическое распределение ролей и ФИО зафиксированы на титульном листе и
+подтверждаются при защите.
 
 ## 10. Приложение
 
@@ -462,6 +459,7 @@ Workflow `CMake CI` проверяет сборку и тесты на двух 
 - `docs/REPORT.md`, `docs/REPORT_RU.md`, `docs/uml/`, `docs/Doxyfile` — документация (китайская и русская версии);
 - `docs/GITHUB_SETUP.md` — пошаговая публикация, Pages и release;
 - `docs/requirements/` — исходные страницы задания и их текстовый разбор;
+- `docs/LISTINGS.md` — полные листинги исходного кода и тестов;
 - `.github/workflows/` — CI, Documentation, Release;
 - `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`;
 - `tools/generate_uml.py` — воспроизводимая генерация диаграмм;
@@ -499,6 +497,42 @@ static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type
 `tests/test_classifier.cpp`, `tests/test_source.cpp`, `tests/test_stats.cpp`,
 `tests/test_engine.cpp`, `tests/test_report.cpp`, `tests/test_commands.cpp`.
 
+Ниже перечислены все 54 теста по наборам.
+
+- `ConfigTest` (8): `DefaultsAreValidAndMatchVariant`, `ApplyKnownValues`,
+  `RejectsUnknownKeysAndMalformedValues`, `RejectsInvalidThresholdRanges`,
+  `LoadsRepositoryConfiguration`, `ReportsFileAndLineForInvalidConfiguration`,
+  `RejectsUnknownSectionAndMissingEquals`, `ParsesOptionalBoundsAndComments`.
+- `ClassifierTest` (9): `NormalReadingIsNormalAndSupplied`,
+  `InletPressureBoundaries`, `OutletDeviationLevels`,
+  `ContaminationThresholdsAreStrict`, `FilterAndRegulatorRules`,
+  `SafetyValveTriggersAlarmAndCutsSupply`, `OptionalFlowAndTemperatureBounds`,
+  `OverallSeverityIsMaximumOverSensors`, `FormatsValuesWithConfiguredUnits`.
+- `SourceTest` (11): `SimulationNormalProfileStaysNormal`,
+  `SimulationWarningProfileProducesWarnings`, `SimulationEmergencyProfileProducesAlarms`,
+  `SimulationMixedProfileCoversNormalWarningAlarm`,
+  `SimulationUsesConfiguredIntervalAndSeedDeterministically`, `ReadsRepositoryCsv`,
+  `RejectsMalformedCsvRecord`, `RejectsMissingAndExtraFields`,
+  `HandlesBomCrlfAndEmptyFile`, `FactoryCreatesBothSourceKinds`, `ReportsCreationErrors`.
+- `StatsTest` (5): `EmptyStatisticsAreZero`,
+  `AccumulatesMinMaxAverageAndDuration`, `IntegratesFlowWithTrapezoidRule`,
+  `NonPositiveIntervalsDoNotContributeVolume`, `ResetClearsAllSeries`.
+- `EngineTest` (9): `NormalReadingPublishesReadingEvent`,
+  `ThresholdTransitionsPublishParameterAndStateEvents`,
+  `LineSwitchesOnlyCountWorkingReserveTransitions`,
+  `InitialReserveIsNotCountedAsObservedSwitch`,
+  `FailureAndValveEventsCutAndRestoreGasSupply`,
+  `HistoryLimitDropsOldEventsAndCountsThem`,
+  `ResetIntervalPreservesCurrentStateAsBaseline`, `RejectsNonFiniteReading`,
+  `IntegratesGasVolumeOverTime`.
+- `ReportTest` (6): `WritesSummaryStatisticsAndEvents`, `EmptyReportLooksValid`,
+  `SavesToFileAndReportsErrors`, `FileObserverWritesReadingsAndEvents`,
+  `ConsoleObserverHonorsReadingFilter`, `ObserverCreationFailsOnBadPath`.
+- `CommandsTest` (6): `RegistersExpectedCommandCount`,
+  `ReadAndReportOperateOnApplication`, `ReportSavesFileAndHandlesQuotedPath`,
+  `ResetClearsIntervalAndQuitStopsApplication`, `RejectsUnknownAndMalformedCommands`,
+  `IgnoresBlankInput`.
+
 ### 10.5. Исходные страницы задания
 
 Ниже приведены страницы файла `variant_08.pdf`, использованного при выполнении
@@ -515,3 +549,11 @@ static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type
 ![Исходное задание, страница 3](requirements/variant_08_page3.png)
 
 *Страница 3: продолжение критериев, оценка вклада и пересчёт в рейтинг.*
+
+### 10.6. Полные листинги
+
+Полные листинги всех исходных файлов и тестов приведены в
+[LISTINGS.md](LISTINGS.md).
+
+В файл включены `CMakeLists.txt`, заголовки `include/grp/*.h`, исходники
+`src/*.c`, тесты `tests/test_*.cpp` и вспомогательный файл `tests/test_support.h`.

@@ -1,7 +1,7 @@
 # 学期作业报告
 
 > 本报告为中文版，内容与俄文原文 [REPORT_RU.md](REPORT_RU.md) 一致；
-> 报告中的课程要求截图保留俄文原文。姓名、组号和指导教师信息待填写。
+> 报告中的课程要求截图保留俄文原文。
 
 **课程：** 编程技术  
 **题目 08：** 燃气调压站（ГРП）  
@@ -9,14 +9,10 @@
 
 ---
 
-**完成人：**
+**完成人：** Чжан Цзывэнь
 
-1. ____________________________ — ____________________________
-2. ____________________________ — ____________________________
-3. ____________________________ — ____________________________
-
-**班级：** __________________  
-**指导教师：** __________________  
+**班级：** P-367  
+**指导教师：** Канашев Евгений Александрович  
 **年份：** 2026
 
 ---
@@ -312,7 +308,7 @@ deltaV = ((Q[i-1] + Q[i]) / 2) * (deltaT / 3600)
 在编译时没有警告。CI 面向 Windows/MSVC 和 Linux/GCC 配置。
 
 测试用例覆盖了关键风险：错误阈值、边界值、CSV 格式、供气中断、重复事件、历史溢出、
-统计区间重置、命令行错误和非法路径。
+统计区间重置、命令行错误和非法路径。全部 54 个测试名称见附录 10.4。
 
 ## 8. 构建与文档
 
@@ -392,11 +388,11 @@ GitHub Pages，`Release` 按标签生成归档。仓库和文档页面链接见�
 
 | 角色 | 职责 | 执行人 |
 |---|---|---|
-| 分析/架构 | 需求、UML、设计模式、API | __________________ |
-| 核心开发 | 配置、分类器、数据源、事件、统计、报告 | __________________ |
-| 界面开发与测试 | CLI、命令、GoogleTest、CMake、Doxygen、文档 | __________________ |
+| 分析/架构 | 需求、UML、设计模式、API | Чжан Цзывэнь |
+| 核心开发 | 配置、分类器、数据源、事件、统计、报告 | Чжан Цзывэнь |
+| 界面开发与测试 | CLI、命令、GoogleTest、CMake、Doxygen、文档 | Чжан Цзывэнь |
 
-当成员贡献相同时，最终成绩均分；实际角色分工和姓名在封面上填写，并在答辩时确认。
+角色分工和完成人姓名见封面，并在答辩时确认。
 
 ## 10. 附录
 
@@ -419,6 +415,7 @@ GitHub Pages，`Release` 按标签生成归档。仓库和文档页面链接见�
 - `docs/REPORT.md`、`docs/REPORT_RU.md`、`docs/uml/`、`docs/Doxyfile` —— 文档（中文版和俄文原文）；
 - `docs/GITHUB_SETUP.md` —— 发布、Pages 和 Release 步骤；
 - `docs/requirements/` —— 课程任务书原始页面及文字整理；
+- `docs/LISTINGS.md` —— 源代码和测试代码完整清单；
 - `.github/workflows/` —— CI、Documentation、Release；
 - `CONTRIBUTING.md`、`SECURITY.md`、`CODE_OF_CONDUCT.md`、`CHANGELOG.md`；
 - `tools/generate_uml.py` —— 可复现的 UML 图生成脚本；
@@ -456,6 +453,42 @@ static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type
 `tests/test_source.cpp`、`tests/test_stats.cpp`、`tests/test_engine.cpp`、
 `tests/test_report.cpp`、`tests/test_commands.cpp`。
 
+以下按测试套件列出全部 54 个测试。
+
+- `ConfigTest`（8）：`DefaultsAreValidAndMatchVariant`、`ApplyKnownValues`、
+  `RejectsUnknownKeysAndMalformedValues`、`RejectsInvalidThresholdRanges`、
+  `LoadsRepositoryConfiguration`、`ReportsFileAndLineForInvalidConfiguration`、
+  `RejectsUnknownSectionAndMissingEquals`、`ParsesOptionalBoundsAndComments`。
+- `ClassifierTest`（9）：`NormalReadingIsNormalAndSupplied`、
+  `InletPressureBoundaries`、`OutletDeviationLevels`、
+  `ContaminationThresholdsAreStrict`、`FilterAndRegulatorRules`、
+  `SafetyValveTriggersAlarmAndCutsSupply`、`OptionalFlowAndTemperatureBounds`、
+  `OverallSeverityIsMaximumOverSensors`、`FormatsValuesWithConfiguredUnits`。
+- `SourceTest`（11）：`SimulationNormalProfileStaysNormal`、
+  `SimulationWarningProfileProducesWarnings`、`SimulationEmergencyProfileProducesAlarms`、
+  `SimulationMixedProfileCoversNormalWarningAlarm`、
+  `SimulationUsesConfiguredIntervalAndSeedDeterministically`、`ReadsRepositoryCsv`、
+  `RejectsMalformedCsvRecord`、`RejectsMissingAndExtraFields`、
+  `HandlesBomCrlfAndEmptyFile`、`FactoryCreatesBothSourceKinds`、`ReportsCreationErrors`。
+- `StatsTest`（5）：`EmptyStatisticsAreZero`、
+  `AccumulatesMinMaxAverageAndDuration`、`IntegratesFlowWithTrapezoidRule`、
+  `NonPositiveIntervalsDoNotContributeVolume`、`ResetClearsAllSeries`。
+- `EngineTest`（9）：`NormalReadingPublishesReadingEvent`、
+  `ThresholdTransitionsPublishParameterAndStateEvents`、
+  `LineSwitchesOnlyCountWorkingReserveTransitions`、
+  `InitialReserveIsNotCountedAsObservedSwitch`、
+  `FailureAndValveEventsCutAndRestoreGasSupply`、
+  `HistoryLimitDropsOldEventsAndCountsThem`、
+  `ResetIntervalPreservesCurrentStateAsBaseline`、`RejectsNonFiniteReading`、
+  `IntegratesGasVolumeOverTime`。
+- `ReportTest`（6）：`WritesSummaryStatisticsAndEvents`、`EmptyReportLooksValid`、
+  `SavesToFileAndReportsErrors`、`FileObserverWritesReadingsAndEvents`、
+  `ConsoleObserverHonorsReadingFilter`、`ObserverCreationFailsOnBadPath`。
+- `CommandsTest`（6）：`RegistersExpectedCommandCount`、
+  `ReadAndReportOperateOnApplication`、`ReportSavesFileAndHandlesQuotedPath`、
+  `ResetClearsIntervalAndQuitStopsApplication`、`RejectsUnknownAndMalformedCommands`、
+  `IgnoresBlankInput`。
+
 ### 10.5 任务书原始页面
 
 以下为完成题目 08 时使用的 `variant_08.pdf` 页面。
@@ -471,3 +504,10 @@ static bool engine_emit(GrpEngine *engine, double timestamp_s, GrpEventType type
 ![任务书第 3 页](requirements/variant_08_page3.png)
 
 *第 3 页：评分标准续篇、团队成员贡献评价和折算方式。*
+
+### 10.6 完整代码清单
+
+所有源文件与测试代码的完整清单见 [LISTINGS.md](LISTINGS.md)。
+
+清单包含 `CMakeLists.txt`、`include/grp/*.h`、`src/*.c`、`tests/test_*.cpp`
+以及辅助文件 `tests/test_support.h`。

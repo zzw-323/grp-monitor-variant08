@@ -39,8 +39,12 @@ void grp_app_destroy(GrpApplication *app);
 
 /**
  * Прочитать и обработать заданное число измерений.
- * @param processed фактически обработанное число измерений.
- * @param reached_eof установить в true, если источник закончился.
+ * @param app приложение с источником и ядром мониторинга.
+ * @param requested желаемое число измерений.
+ * @param processed фактически обработанное число измерений (может быть NULL).
+ * @param reached_eof установить в true, если источник закончился (может быть NULL).
+ * @param err буфер сообщения об ошибке.
+ * @param errsz размер буфера ошибки.
  * @return false при ошибке источника или обработки.
  */
 bool grp_app_read(GrpApplication *app, uint32_t requested,

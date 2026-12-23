@@ -38,6 +38,8 @@ void grp_stats_reset(GrpStatistics *stats);
 
 /**
  * Добавить измерение.
+ * @param stats накопленная статистика интервала.
+ * @param reading очередное измерение.
  * @param previous предыдущее измерение или NULL.
  * @param has_previous признак наличия предыдущего измерения.
  *

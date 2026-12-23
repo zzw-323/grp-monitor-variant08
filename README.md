@@ -1,5 +1,16 @@
 # GRP Monitor — мониторинг газорегуляторного пункта (вариант 08)
 
+![C11](https://img.shields.io/badge/C-11-555555?logo=c&logoColor=white)
+[![CMake](https://img.shields.io/badge/CMake-3.16%2B-064F8C?logo=cmake&logoColor=white)](CMakeLists.txt)
+[![GoogleTest](https://img.shields.io/badge/tests-54%20passed-brightgreen)](docs/REPORT.md#7-тестирование)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+<!--
+После публикации на GitHub замените OWNER/REPO и добавьте динамические бейджи:
+[![CMake CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![Documentation](https://github.com/OWNER/REPO/actions/workflows/docs.yml/badge.svg?branch=main)](https://OWNER.github.io/REPO/)
+-->
+
 Консольное приложение на **C11** для регистрации, контроля и мониторинга параметров
 газорегуляторного пункта (ГРП). Проект выполнен по семестровому заданию
 «Технологии программирования»: реализация завершённого программного продукта с
@@ -334,15 +345,26 @@ GoogleTest-набор содержит **54 теста** в 7 наборах:
 └── third_party/googletest  GoogleTest 1.14.0 (BSD-3-Clause)
 ```
 
-## Документация и Git
+## GitHub, документация и Git
 
 - Полный отчёт: [docs/REPORT.md](docs/REPORT.md).
-- Doxygen: `docs/Doxyfile`; документация генерируется в `docs/doxygen/html`.
+- Doxygen: `docs/Doxyfile`; локально документация генерируется в
+  `docs/doxygen/html`, а в GitHub Pages её публикует workflow `Documentation`.
 - Соглашения по веткам и коммитам: [docs/GIT_WORKFLOW.md](docs/GIT_WORKFLOW.md).
+- Пошаговая публикация и настройка GitHub: [docs/GITHUB_SETUP.md](docs/GITHUB_SETUP.md).
 - Локальный Git-репозиторий инициализирован (ветки `main` и `develop`). Для
-  публикации добавьте remote и отправьте ветки в удалённый репозиторий.
-- CI-сборка: `.github/workflows/ci.yml` (Windows и Linux, CMake + тесты).
-- Шаблон pull request: `.github/pull_request_template.md`.
+  публикации добавьте remote и отправьте ветки и тег `v1.0.0` в удалённый
+  репозиторий.
+- GitHub Actions:
+  - `CMake CI` — сборка и 54 теста GoogleTest на Ubuntu/GCC и Windows/MSVC;
+  - `Documentation` — сборка Doxygen и публикация на GitHub Pages;
+  - `Release` — по тегу `v*` собирает Windows/Linux-архивы, SHA256 и GitHub Release.
+- Dependabot обновляет версии GitHub Actions (`dependabot.yml`).
+- Шаблоны: [pull request](.github/pull_request_template.md),
+  [баг](.github/ISSUE_TEMPLATE/bug_report.yml),
+  [предложение](.github/ISSUE_TEMPLATE/feature_request.yml).
+- [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md),
+  [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), [CHANGELOG.md](CHANGELOG.md).
 
 ## Лицензия
 

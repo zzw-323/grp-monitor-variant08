@@ -1,0 +1,80 @@
+name: Сообщение об ошибке
+description: Воспроизводимая ошибка в приложении, библиотеке, сборке или документации
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за сообщение об ошибке. Пожалуйста, укажите, как воспроизвести
+        проблему, и приложите журнал/вывод консоли. Не публикуйте секреты и
+        персональные данные.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы
+      description: Что произошло и почему это считается ошибкой?
+      placeholder: |
+        Например: при пороге загазованности 20 % НКПР система не переходит
+        в состояние АВАРИЯ.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: |
+        1. Создать конфигурацию ...
+        2. Запустить grp-monitor ...
+        3. Передать CSV-файл ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Ожидаемое поведение
+      placeholder: Опишите, что должно произойти.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Фактическое поведение
+      placeholder: Приложите вывод консоли, фрагмент журнала и текст ошибки.
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Окружение
+      description: Операционная система, компилятор, версия CMake и версия проекта.
+      placeholder: "Windows 11, MSVC 19.52, CMake 4.3, grp-monitor 1.0.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Журналы и дополнительный контекст
+      description: Текст ошибки, фрагмент logs/*.log или отчёта. Код можно оформить блоком.
+      render: shell
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Проверка перед отправкой
+      options:
+        - label: Я прочитал README и отчёт по проекту
+          required: true
+        - label: Я проверил существующие issues и не нашёл дубликат
+          required: true
+        - label: В сообщении нет секретов, токенов и персональных данных
+          required: true

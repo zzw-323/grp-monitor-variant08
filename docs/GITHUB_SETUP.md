@@ -1,4 +1,4 @@
-# Публикация проекта на GitHub
+﻿# Публикация проекта на GitHub
 
 > **Текущий статус.** Репозиторий уже создан и опубликован:
 > https://github.com/zzw-323/grp-monitor-variant08. Страница документации:
@@ -19,7 +19,7 @@
 | `CODE_OF_CONDUCT.md`, `CONTRIBUTING.md`, `SECURITY.md` | правила участия |
 
 Локальный Git-репозиторий уже содержит ветки `main` и `develop`, а также тег
-`v1.0.0`. Ниже — действия, которые нужно выполнить в вашем аккаунте GitHub.
+`v1.1.0`. Ниже — действия, которые нужно выполнить в вашем аккаунте GitHub.
 **Настройте Actions и Pages до первого push**, чтобы workflow публикации
 документации не завершился ошибкой.
 
@@ -85,7 +85,7 @@ git remote add origin git@github.com:OWNER/REPO.git
 git remote -v
 git push -u origin main
 git push -u origin develop
-git push origin v1.0.0
+git push origin v1.1.0
 ```
 
 ## 4. Проверить первый CI и Pages
@@ -135,17 +135,17 @@ request в `main`. Подробнее — в [GIT_WORKFLOW.md](GIT_WORKFLOW.md).
 
 ## 6. Создать релиз
 
-Тег `v1.0.0` уже указывает на текущую версию. Его push запускает workflow
+Тег `v1.1.0` уже указывает на текущую версию. Его push запускает workflow
 `Release`:
 
 ```sh
-git push origin v1.0.0
+git push origin v1.1.0
 ```
 
 Workflow создаёт:
 
-- `grp-monitor-v1.0.0-windows-x64.zip`;
-- `grp-monitor-v1.0.0-linux-x86_64.tar.gz`;
+- `grp-monitor-v1.1.0-windows-x64.zip`;
+- `grp-monitor-v1.1.0-linux-x86_64.tar.gz`;
 - `SHA256SUMS.txt`;
 - GitHub Release с автоматически сформированными заметками.
 
@@ -167,20 +167,20 @@ git push origin v1.0.1
 
 Заполните **About**:
 
-- **Description:** «C11 console application for gas distribution station monitoring:
+- **Description:** «C++17 console application for gas distribution station monitoring:
   configuration, PRNG/CSV sources, alarms, logging, reports, UML, CMake, GoogleTest,
   Doxygen».
 - **Website:** `https://OWNER.github.io/REPO/`.
-- **Topics:** `c11`, `cmake`, `googletest`, `doxygen`, `uml`, `design-patterns`,
+- **Topics:** `cpp17`, `cmake`, `googletest`, `doxygen`, `uml`, `design-patterns`,
   `gas-monitoring`, `console-application`.
 
 Через GitHub CLI:
 
 ```sh
 gh repo edit OWNER/REPO \
-  --description "C11 console application for gas distribution station monitoring" \
+  --description "C++17 console application for gas distribution station monitoring" \
   --homepage "https://OWNER.github.io/REPO/" \
-  --add-topic c11 --add-topic cmake --add-topic googletest \
+  --add-topic cpp17 --add-topic cmake --add-topic googletest \
   --add-topic doxygen --add-topic uml --add-topic design-patterns
 ```
 
@@ -200,10 +200,10 @@ gh repo edit OWNER/REPO \
 ## 9. Проверка перед защитой
 
 - [ ] `git remote -v` показывает ваш репозиторий;
-- [ ] `main`, `develop` и `v1.0.0` отправлены;
+- [ ] `main`, `develop` и `v1.1.0` отправлены;
 - [ ] зелёные проверки `Linux / GCC` и `Windows / MSVC`;
 - [ ] GitHub Pages открывается и содержит отчёт и UML-диаграммы;
-- [ ] GitHub Release `v1.0.0` содержит два архива и `SHA256SUMS.txt`;
+- [ ] GitHub Release `v1.1.0` содержит два архива и `SHA256SUMS.txt`;
 - [ ] бейджи и ссылки в README указывают на актуальный репозиторий;
 - [ ] в отчёте указаны URL репозитория/Pages и заполнены ФИО и группа;
 - [ ] настроена защита `main` и `develop`;

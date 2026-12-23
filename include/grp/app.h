@@ -10,9 +10,6 @@
 
 #include <stdio.h>
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Контекст консольного приложения. */
 typedef struct GrpApplication {
@@ -60,8 +57,5 @@ void grp_app_print_statistics(const GrpApplication *app, FILE *output);
 /** Напечатать последние события (max_events == 0 — все). */
 void grp_app_print_events(const GrpApplication *app, size_t max_events, FILE *output);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_APP_H */

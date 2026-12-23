@@ -1,5 +1,5 @@
 /**
- * @file event.c
+ * @file event.cpp
  * @brief Реализация шины событий.
  */
 #include "grp/event.h"

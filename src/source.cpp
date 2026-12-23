@@ -1,5 +1,5 @@
 /**
- * @file source.c
+ * @file source.cpp
  * @brief Фабрика источников и общие операции интерфейса.
  */
 #include "grp/source.h"

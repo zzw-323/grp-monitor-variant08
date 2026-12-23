@@ -1,5 +1,5 @@
 /**
- * @file source_sim.c
+ * @file source_sim.cpp
  * @brief Имитационный источник измерений: Strategy и Factory Method.
  */
 #include "grp/source.h"

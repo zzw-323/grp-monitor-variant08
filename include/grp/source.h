@@ -13,9 +13,6 @@
 #include "grp/config.h"
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Вид источника измерений. */
 typedef enum GrpSourceKind {
@@ -33,7 +30,7 @@ typedef enum GrpSourceResult {
 struct GrpReadingSource;
 typedef struct GrpReadingSource GrpReadingSource;
 
-/** Указатели операций источника (интерфейс в стиле C). */
+/** Указатели операций источника (таблица операций). */
 typedef struct GrpReadingSourceOps {
     const char *name;
     GrpSourceResult (*next)(GrpReadingSource *source, GrpReading *out,
@@ -75,8 +72,5 @@ const char *grp_source_name(const GrpReadingSource *source);
 /** Имя вида источника. */
 const char *grp_source_kind_name(GrpSourceKind kind);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_SOURCE_H */

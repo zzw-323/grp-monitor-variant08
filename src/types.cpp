@@ -1,5 +1,5 @@
 /**
- * @file types.c
+ * @file types.cpp
  * @brief Строковые представления и разбор перечислений предметной области.
  */
 #include "grp/types.h"

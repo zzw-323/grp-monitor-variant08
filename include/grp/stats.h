@@ -7,9 +7,6 @@
 
 #include "grp/types.h"
 
-#ifdef __cplusplus
-extern "C" {
-#endif
 
 /** Статистика одного числового ряда. */
 typedef struct GrpSeriesStats {
@@ -56,8 +53,5 @@ double grp_series_average(const GrpSeriesStats *series);
 /** Длительность интервала, с (0 при отсутствии данных). */
 double grp_stats_duration_seconds(const GrpStatistics *stats);
 
-#ifdef __cplusplus
-}
-#endif
 
 #endif /* GRP_STATS_H */

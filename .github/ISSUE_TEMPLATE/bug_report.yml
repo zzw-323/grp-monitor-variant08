@@ -54,7 +54,7 @@ body:
     attributes:
       label: Окружение
       description: Операционная система, компилятор, версия CMake и версия проекта.
-      placeholder: "Windows 11, MSVC 19.52, CMake 4.3, grp-monitor 1.0.0"
+      placeholder: "Windows 11, MSVC 19.52, CMake 4.3, grp-monitor 1.1.0"
     validations:
       required: true
 

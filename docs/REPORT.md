@@ -132,7 +132,9 @@ pull request по шаблону и разрешение конфликтов с
 повторным прогоном тестов. Порядок действий описан в
 [GIT_WORKFLOW.md](GIT_WORKFLOW.md); CI-конфигурация — в
 `.github/workflows/ci.yml`. Публикация в удалённый репозиторий и создание pull
-request выполняются командой при подключении remote.
+request выполняются командой при подключении remote. Полный порядок публикации,
+настройки Actions, Pages, защиты веток и релизов приведён в
+[GITHUB_SETUP.md](GITHUB_SETUP.md).
 
 ## 4. UML-модель
 
@@ -373,14 +375,25 @@ ctest --test-dir build -C Release --output-on-failure
 
 ![Doxygen: главная страница](screenshots/doxygen.png)
 
-### 8.4. Git
+### 8.4. Git и GitHub
 
 Локальный Git-репозиторий инициализирован; созданы ветки `main` и `develop`,
-начальная версия зафиксирована коммитом. В проект включены CI-конфигурация
-`.github/workflows/ci.yml`, шаблон pull request и описание процесса в
-[GIT_WORKFLOW.md](GIT_WORKFLOW.md). Для командной работы команда добавляет remote,
-публикует ветки и оформляет pull request из рабочей ветки; ссылка на удалённый
-репозиторий указана в приложении.
+начальная версия зафиксирована коммитом и тегом `v1.0.0`. В проект включены
+GitHub-инфраструктура и документация:
+
+- `.github/workflows/ci.yml` — CMake-сборка и 54 теста GoogleTest на Ubuntu/GCC и
+  Windows/MSVC;
+- `.github/workflows/docs.yml` — Doxygen и публикация на GitHub Pages;
+- `.github/workflows/release.yml` — Windows/Linux-архивы, `SHA256SUMS.txt` и
+  GitHub Release по тегу `v*`;
+- `.github/dependabot.yml` — еженедельное обновление версий GitHub Actions;
+- формы issue, шаблон pull request, `CONTRIBUTING.md`, `SECURITY.md`,
+  `CODE_OF_CONDUCT.md`, `CHANGELOG.md`;
+- пошаговая инструкция публикации — [GITHUB_SETUP.md](GITHUB_SETUP.md).
+
+Для публикации команда добавляет remote, отправляет ветки `main`/`develop` и тег
+`v1.0.0`. Ссылка на удалённый репозиторий и страницу GitHub Pages указывается в
+приложении и настройках репозитория.
 
 ## 9. Выводы и распределение ролей
 
@@ -415,8 +428,10 @@ ctest --test-dir build -C Release --output-on-failure
 ### 10.1. Ссылка на репозиторий
 
 **URL:** `<указать URL удалённого Git-репозитория>`  
+**GitHub Pages:** `<указать URL страницы документации>`  
 **Основная ветка:** `main`  
-**Ветка разработки:** `develop`
+**Ветка разработки:** `develop`  
+**Тег версии:** `v1.0.0`
 
 ### 10.2. Состав поставки
 
@@ -427,6 +442,9 @@ ctest --test-dir build -C Release --output-on-failure
 - `config/grp.conf` — конфигурация варианта 08;
 - `data/readings.csv` — пример CSV-журнала;
 - `docs/REPORT.md`, `docs/uml/`, `docs/Doxyfile` — документация;
+- `docs/GITHUB_SETUP.md` — пошаговая публикация, Pages и release;
+- `.github/workflows/` — CI, Documentation, Release;
+- `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`;
 - `tools/generate_uml.py` — воспроизводимая генерация диаграмм;
 - `third_party/googletest/` — GoogleTest 1.14.0.
 

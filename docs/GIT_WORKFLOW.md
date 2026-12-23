@@ -72,6 +72,8 @@ git commit -m "chore: исходная версия системы монито�
 git switch -c develop
 ```
 
-Для публикации достаточно добавить remote, отправить `main` и `develop`, после чего
-работать через pull request. CI-конфигурация `.github/workflows/ci.yml` уже
-подготовлена для GitHub Actions.
+Для публикации достаточно добавить remote, отправить `main`, `develop` и тег
+`v1.0.0`, после чего работать через pull request. CI-конфигурация
+`.github/workflows/ci.yml`, публикация Doxygen на GitHub Pages и release-workflow
+уже подготовлены. Пошаговые команды и настройки репозитория приведены в
+[GITHUB_SETUP.md](GITHUB_SETUP.md).

@@ -21,6 +21,9 @@ typedef struct GrpEngine GrpEngine;
  * Создать ядро мониторинга.
  * @param config конфигурация (копируется внутрь).
  * @param bus шина событий (не освобождается ядром, может быть NULL).
+ * @param err буфер сообщения об ошибке.
+ * @param errsz размер буфера ошибки.
+ * @return указатель на ядро или NULL при ошибке.
  */
 GrpEngine *grp_engine_create(const GrpConfig *config, GrpEventBus *bus,
                              char *err, size_t errsz);

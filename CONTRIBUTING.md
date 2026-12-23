@@ -2,7 +2,7 @@
 
 Спасибо за интерес к проекту. Изменения принимаются через pull request после
 обсуждения в issue. Перед началом работы прочитайте [README](README.md) и
-[отчёт](docs/REPORT.md).
+[отчёт (русский оригинал)](docs/REPORT_RU.md) и [китайскую версию](docs/REPORT.md).
 
 ## Требования к окружению
 
@@ -77,7 +77,7 @@ type(scope): краткое описание
 - При изменении UML обновите `tools/generate_uml.py` и перегенерируйте SVG/PNG
   в `docs/uml`.
 - Пользовательские изменения CLI и конфигурации отражайте в `README.md` и
-  `docs/REPORT.md`.
+  `docs/REPORT_RU.md` и `docs/REPORT.md`.
 - Сгенерированные файлы Doxygen (`docs/doxygen/`) в репозиторий не добавляются:
   их собирает workflow `Documentation`.
 

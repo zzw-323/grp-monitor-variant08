@@ -2,6 +2,9 @@
 *.sh text eol=lf
 *.h text eol=lf
 *.cpp text eol=lf
+third_party/** linguist-vendored
+*.h linguist-language=C++
+*.cpp linguist-language=C++
 *.md text eol=lf
 *.txt text eol=lf
 *.png binary
